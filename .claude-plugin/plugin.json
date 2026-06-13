@@ -2,12 +2,24 @@
   "name": "baseplain",
   "version": "1.0.0",
   "description": "Code-intelligence for AI agents. Ultra-compressed code maps + cross-file analysis (trace, impact, call-graph, mutations, security audit) for TypeScript/JavaScript. Gives Claude the whole codebase structure in one command instead of reading dozens of files.",
-  "author": { "name": "Piotr Tamulewicz" },
+  "author": {
+    "name": "Piotr Tamulewicz"
+  },
   "repository": "https://github.com/petertamai/baseplain",
   "homepage": "https://github.com/petertamai/baseplain#readme",
   "license": "MIT",
   "keywords": [
-    "claude", "claude-code", "code-intelligence", "typescript", "javascript",
-    "ast", "code-map", "static-analysis", "trace", "impact-analysis", "call-graph"
-  ]
+    "claude",
+    "claude-code",
+    "code-intelligence",
+    "typescript",
+    "javascript",
+    "ast",
+    "code-map",
+    "static-analysis",
+    "trace",
+    "impact-analysis",
+    "call-graph"
+  ],
+  "hooks": "./hooks/hooks.json"
 }
