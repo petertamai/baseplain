@@ -37,6 +37,25 @@ git clone https://github.com/petertamai/baseplain
 cd baseplain && pip install -e .
 ```
 
+## Use with Claude Code (plugin)
+
+baseplain ships as a Claude Code plugin: a **skill** that teaches Claude to map and
+trace a codebase with one command instead of grepping through dozens of files, plus a
+**`/baseplain-init`** command that generates per-project config (`.baseplain/stack.json`).
+
+```bash
+# 1. install the CLI (the plugin drives it)
+pip install baseplain
+
+# 2. in Claude Code, add this repo as a plugin marketplace and install
+/plugin marketplace add petertamai/baseplain
+/plugin install baseplain@baseplain
+```
+
+Once installed, Claude automatically reaches for baseplain when investigating code
+("where is `X` used?", "what breaks if I change this?", "map this codebase"), and you
+can run `/baseplain-init` to tune it for the current project.
+
 ---
 
 ## Quick Start

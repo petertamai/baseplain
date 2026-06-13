@@ -1,0 +1,11 @@
+{
+  "name": "baseplain",
+  "owner": { "name": "Piotr Tamulewicz", "url": "https://github.com/petertamai" },
+  "plugins": [
+    {
+      "name": "baseplain",
+      "source": "./",
+      "description": "Code-intelligence for AI agents: compressed code maps + trace/impact/call-graph for TypeScript/JavaScript. Requires `pip install baseplain`."
+    }
+  ]
+}
