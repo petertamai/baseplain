@@ -861,8 +861,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  %(prog)s                               # Scan current directory, output to stdout
-  %(prog)s -o map.txt                    # Current directory, save to file
+  %(prog)s .                             # Scan current directory, output to stdout
+  %(prog)s . -o map.txt                  # Current directory, save to file
   %(prog)s /path/to/project              # Scan specific directory
   %(prog)s /path/to/project -o map.txt   # Specific directory, save to file
   %(prog)s -e .ts .tsx .jsx .js          # Custom extensions
@@ -881,8 +881,8 @@ Filtering:
     parser.add_argument(
         'directory',
         nargs='?',
-        default='.',
-        help='Directory to scan and parse (default: current directory)'
+        default=None,
+        help='Directory to scan and parse (required; use "." for the current directory)'
     )
 
     parser.add_argument(
@@ -1333,6 +1333,17 @@ Filtering:
     )
 
     args = parser.parse_args()
+
+    # No target given → show a short, safe hint instead of silently scanning
+    # the current directory (which in $HOME or / means scanning the whole disk).
+    if args.directory is None:
+        print("baseplain: no target directory given.\n", file=sys.stderr)
+        print("Usage:  baseplain <directory> [options]\n", file=sys.stderr)
+        print("  baseplain .                 scan the current directory", file=sys.stderr)
+        print("  baseplain ./src --light     scan ./src, compact output", file=sys.stderr)
+        print("  baseplain ./src --trace foo  where is symbol 'foo' used", file=sys.stderr)
+        print("  baseplain --help            full options", file=sys.stderr)
+        sys.exit(1)
 
     # ── Pre-scan validation: fail fast BEFORE the expensive parse ──────────
     # Every flag dependency/conflict errors out here (exit 2, usage shown).
