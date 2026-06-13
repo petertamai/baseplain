@@ -1,0 +1,7 @@
+{
+  "stack": {
+    "framework": "nextjs",
+    "orm": "prisma",
+    "validation": "zod"
+  }
+}

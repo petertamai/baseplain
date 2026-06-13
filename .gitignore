@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.baseplain/
+!tests/fixtures/miniapp/.baseplain/
+!tests/fixtures/miniapp/.baseplain/stack.json
+tests/fixtures/miniapp/.baseplain/reports/
+.DS_Store
+*.egg-info/
+.pytest_cache/

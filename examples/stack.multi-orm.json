@@ -1,0 +1,17 @@
+{
+  "stack": {
+    "framework": "nextjs",
+    "orm": ["prisma", "supabase"],
+    "validation": ["zod", "yup"]
+  },
+  "custom_state_methods": [
+    "addItem", "removeItem", "updateItem",
+    "setCart", "setUser", "setTheme"
+  ],
+  "custom_validation_patterns": [
+    "validateInput(", "checkPermission("
+  ],
+  "known_domains": [
+    "auth", "billing", "shop", "inventory", "orders", "admin"
+  ]
+}

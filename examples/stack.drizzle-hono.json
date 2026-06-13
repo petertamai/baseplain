@@ -1,0 +1,7 @@
+{
+  "stack": {
+    "framework": "hono",
+    "orm": "drizzle",
+    "validation": "zod"
+  }
+}
