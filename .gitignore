@@ -7,3 +7,7 @@ tests/fixtures/miniapp/.baseplain/reports/
 .DS_Store
 *.egg-info/
 .pytest_cache/
+
+# build artifacts
+dist/
+build/
