@@ -1,5 +1,9 @@
 # baseplain
 
+[![PyPI](https://img.shields.io/pypi/v/baseplain)](https://pypi.org/project/baseplain/)
+[![Python](https://img.shields.io/pypi/pyversions/baseplain)](https://pypi.org/project/baseplain/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
 Ultra-compressed code mapping and static analysis tool for TypeScript/TSX codebases. Gives an LLM (or a human) the complete structural, contractual, and dependency picture of a codebase in a single call.
 
 ## What it does
@@ -15,20 +19,23 @@ All output is designed to be LLM-readable. Progress goes to stderr, data goes to
 ## Installation
 
 ```bash
-# Required
-pip install tree-sitter tree-sitter-typescript
-
-# For dependency graphs
-pip install networkx matplotlib
-
-# For structural diff
-pip install apted
-
-# For diff-aware mode
-pip install gitpython
+pip install baseplain
 ```
 
-The tool is a single executable Python script at `/Users/piotr/Desktop/GlobalScripts/baseplain` with library modules in `baseplain_lib/`.
+That's it — core dependencies (`tree-sitter`, `tree-sitter-typescript`, `networkx`, `matplotlib`) are installed automatically. Then run `baseplain` from anywhere.
+
+Optional extras:
+
+```bash
+pip install "baseplain[all]"   # apted (structural diff) + gitpython (diff-aware mode)
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/petertamai/baseplain
+cd baseplain && pip install -e .
+```
 
 ---
 
